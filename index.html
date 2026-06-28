@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 01 - Interactive Calculator</title>
+    <style>
+        body {
+            background-color: #0f0f1a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        .calc {
+            background-color: #1c1c2e;
+            padding: 30px 20px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .title {
+            color: #c8a400;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .screen {
+            background-color: #0f0f1a;
+            color: white;
+            font-size: 2.5rem;
+            text-align: right;
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            height: 50px;
+            line-height: 50px;
+            overflow: hidden;
+        }
+
+        .btns {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            padding: 18px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            color: white;
+            background-color: #2e2e4e;
+            font-weight: bold;
+        }
+
+        .red { background-color: #4a1d2e; color: #ff6b8b; }
+        .red-text { background-color: #4a1d2e; color: #ff6b8b; }
+        .gold { background-color: #3d341d; color: #c8a400; }
+        .equal { background-color: #c8a400; color: #1c1c2e; grid-column: span 2; }
+        .zero { grid-column: span 2; }
+    </style>
+</head>
+<body>
+
+<div class="calc">
+    <p class="title">JAVASCRIPT CALCULATOR</p>
+    <div class="screen" id="display">0</div>
+    
+    <div class="btns">
+        <button class="red" onclick="clearScreen()">C</button>
+        <button class="red-text" onclick="deleteLast()">⌫</button>
+        <button class="gold" onclick="pressKey('%')">%</button>
+        <button class="gold" onclick="pressKey('/')">÷</button>
+
+        <button onclick="pressKey('7')">7</button>
+        <button onclick="pressKey('8')">8</button>
+        <button onclick="pressKey('9')">9</button>
+        <button class="gold" onclick="pressKey('*')">×</button>
+
+        <button onclick="pressKey('4')">4</button>
+        <button onclick="pressKey('5')">5</button>
+        <button onclick="pressKey('6')">6</button>
+        <button class="gold" onclick="pressKey('-')">-</button>
+
+        <button onclick="pressKey('1')">1</button>
+        <button onclick="pressKey('2')">2</button>
+        <button onclick="pressKey('3')">3</button>
+        <button class="gold" onclick="pressKey('+')">+</button>
+
+        <button class="zero" onclick="pressKey('0')">0</button>
+        <button onclick="pressKey('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+    </div>
+</div>
+
+<script>
+  
+    let inputs = [];
+
+    function pressKey(key) {
+        inputs.push(key); 
+        updateScreen();
+    }
+
+    function updateScreen() {
+       
+        let expression = inputs.join("");
+        
+        if (expression === "") {
+            document.getElementById("display").innerHTML = "0";
+        } else {
+            document.getElementById("display").innerHTML = expression;
+        }
+    }
+
+    function calculate() {
+        let expression = inputs.join("");
+        try {
+            
+            let result = eval(expression);
+            document.getElementById("display").innerHTML = result;
+            
+            inputs = [String(result)];
+        } catch (error) {
+            document.getElementById("display").innerHTML = "Error";
+            inputs = [];
+        }
+    }
+
+    function clearScreen() {
+        inputs = []; 
+        updateScreen();
+    }
+
+    function deleteLast() {
+        inputs.pop(); 
+        updateScreen();
+    }
+</script>
+
+</body>
+</html>
